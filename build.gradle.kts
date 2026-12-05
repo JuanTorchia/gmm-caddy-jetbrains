@@ -46,7 +46,7 @@ java {
     }
 }
 
-// The private gmm-caddy-vscode 0.1.0 repository is the source of these pinned build artifacts.
+// The gmm-caddy-vscode 0.1.0 repository is the source of these pinned build artifacts.
 // They live in this repository so CI and plugin users never need credentials for the source repository.
 val caddyServerVersion = providers.gradleProperty("caddyServerVersion").get()
 val caddyServerSha256 = providers.gradleProperty("caddyServerSha256").get()

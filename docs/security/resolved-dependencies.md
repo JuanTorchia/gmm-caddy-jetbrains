@@ -18,7 +18,7 @@ This is not complete platform coverage. Runtime candidates can include
 IDE-provided dependencies; membership alone does not prove inclusion in the
 plugin ZIP. Native IDE/JBR components, Gradle itself, local/project artifacts
 and JavaScript bundles are outside this Maven advisory lookup. The bundled language server is separately pinned
-to its private source commit and SHA-256. No match in OSV means no
+to its source commit and SHA-256. No match in OSV means no
 match in that source, not a general assurance of no vulnerabilities.
 
 Reproduce in CI/JDK21:
