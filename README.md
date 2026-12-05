@@ -1,14 +1,20 @@
 # Caddyfile (GMM) for JetBrains IDEs
 
+[![JetBrains Marketplace](https://img.shields.io/jetbrains/plugin/v/37054?label=JetBrains%20Marketplace&logo=jetbrains)](https://plugins.jetbrains.com/plugin/37054-caddyfile-gmm-)
+[![Downloads](https://img.shields.io/jetbrains/plugin/d/37054?label=Downloads)](https://plugins.jetbrains.com/plugin/37054-caddyfile-gmm-)
 [![Build](https://github.com/JuanTorchia/gmm-caddy-jetbrains/actions/workflows/build.yml/badge.svg)](https://github.com/JuanTorchia/gmm-caddy-jetbrains/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **Caddyfile support with a real language server, free.** Catch what Caddy would reject while you type, with
 caddyserver.com documentation one hover away.
 
-The plugin bundles the same 0.1.0 language server as the private Caddyfile (GMM) VS Code extension. It covers every
+The plugin bundles the same 0.1.0 language server as the [Caddyfile (GMM) VS Code extension](https://github.com/JuanTorchia/gmm-caddy-vscode). It covers every
 feature advertised by the two established JetBrains Caddyfile plugins for free; see
 [the competitive analysis](docs/competitive.md).
+
+Built and maintained by [Juan Torchia](https://github.com/JuanTorchia) as part of
+[GMM Software Solutions](https://gmmhub.net/). Product page:
+[gmmhub.net/products/caddyfile-jetbrains](https://gmmhub.net/products/caddyfile-jetbrains).
 
 ## Features
 
@@ -43,6 +49,11 @@ Caddyfile, Caddyfile.*, Caddyfile-*, *.caddyfile, *.Caddyfile and *.caddy are re
 Without Node.js, highlighting, comments and live templates still work. The Caddy binary is never used by the
 language server and no command runs unless the user invokes it.
 
+## Install
+
+From the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37054-caddyfile-gmm-): **Settings → Plugins →
+Marketplace**, search for **Caddyfile (GMM)**.
+
 ## Settings
 
 Project settings are stored in .idea/gmm-caddy.xml so teams can share the Caddy catalog version, module names and
@@ -63,7 +74,7 @@ The plugin ZIP is written under build/distributions.
 ### Bundled language server
 
 src/main/language-server/server.js is built from gmm-caddy-vscode 0.1.0 at the commit pinned in gradle.properties.
-Its SHA-256 is also pinned and checked by every build. The private source repository is not needed by CI or plugin
+Its SHA-256 is also pinned and checked by every build. The source repository is not needed by CI or plugin
 users. The TextMate grammar and language configuration come from the same source.
 
 To update it, build the server in the source repository, copy server.js and the TextMate files, update the source
@@ -71,12 +82,9 @@ commit, version and SHA-256 in gradle.properties, then run a clean build and Plu
 
 ### Publishing
 
-The repository contains a release workflow but this initial MVP is not published. Before publishing:
-
-1. Create the Marketplace plugin page by uploading the first signed ZIP manually.
-2. Add PUBLISH_TOKEN, CERTIFICATE_CHAIN, PRIVATE_KEY and PRIVATE_KEY_PASSWORD to the
-   jetbrains-marketplace GitHub environment.
-3. Review the Marketplace description and screenshots, then publish a v0.1.0 GitHub release.
+The Marketplace plugin is [37054](https://plugins.jetbrains.com/plugin/37054-caddyfile-gmm-). Publishing a vX.Y.Z
+GitHub release runs the release workflow, which signs the ZIP and uploads it with the secrets of the
+jetbrains-marketplace environment (PUBLISH_TOKEN, CERTIFICATE_CHAIN, PRIVATE_KEY and PRIVATE_KEY_PASSWORD).
 
 ## License
 
