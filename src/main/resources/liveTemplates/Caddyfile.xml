@@ -1,0 +1,59 @@
+<templateSet group="Caddyfile">
+  <template name="site" value="$ADDRESS$ {&#10;&#9;$END$&#10;}" description="Caddy site block" toReformat="false" toShortenFQNames="false">
+    <variable name="ADDRESS" expression="" defaultValue='"example.com"' alwaysStopAt="true"/>
+    <context><option name="CADDYFILE" value="true"/></context>
+  </template>
+  <template name="global" value="{&#10;&#9;email $EMAIL$&#10;&#9;$END$&#10;}" description="Global options block" toReformat="false" toShortenFQNames="false">
+    <variable name="EMAIL" expression="" defaultValue='"admin@example.com"' alwaysStopAt="true"/>
+    <context><option name="CADDYFILE" value="true"/></context>
+  </template>
+  <template name="proxy" value="$ADDRESS$ {&#10;&#9;reverse_proxy $UPSTREAM$&#10;}" description="Reverse proxy site" toReformat="false" toShortenFQNames="false">
+    <variable name="ADDRESS" expression="" defaultValue='"example.com"' alwaysStopAt="true"/>
+    <variable name="UPSTREAM" expression="" defaultValue='"localhost:8080"' alwaysStopAt="true"/>
+    <context><option name="CADDYFILE" value="true"/></context>
+  </template>
+  <template name="files" value="$ADDRESS$ {&#10;&#9;root * $ROOT$&#10;&#9;encode&#10;&#9;file_server&#10;}" description="Static file server" toReformat="false" toShortenFQNames="false">
+    <variable name="ADDRESS" expression="" defaultValue='"example.com"' alwaysStopAt="true"/>
+    <variable name="ROOT" expression="" defaultValue='"/srv"' alwaysStopAt="true"/>
+    <context><option name="CADDYFILE" value="true"/></context>
+  </template>
+  <template name="spa" value="$ADDRESS$ {&#10;&#9;root * $ROOT$&#10;&#9;encode&#10;&#9;try_files {path} /index.html&#10;&#9;file_server&#10;}" description="Single-page application" toReformat="false" toShortenFQNames="false">
+    <variable name="ADDRESS" expression="" defaultValue='"example.com"' alwaysStopAt="true"/>
+    <variable name="ROOT" expression="" defaultValue='"/srv"' alwaysStopAt="true"/>
+    <context><option name="CADDYFILE" value="true"/></context>
+  </template>
+  <template name="php" value="$ADDRESS$ {&#10;&#9;root * $ROOT$&#10;&#9;encode&#10;&#9;php_fastcgi $SOCKET$&#10;&#9;file_server&#10;}" description="PHP site served by PHP-FPM" toReformat="false" toShortenFQNames="false">
+    <variable name="ADDRESS" expression="" defaultValue='"example.com"' alwaysStopAt="true"/>
+    <variable name="ROOT" expression="" defaultValue='"/var/www/html"' alwaysStopAt="true"/>
+    <variable name="SOCKET" expression="" defaultValue='"unix//run/php/php-fpm.sock"' alwaysStopAt="true"/>
+    <context><option name="CADDYFILE" value="true"/></context>
+  </template>
+  <template name="@matcher" value="@$NAME$ {&#10;&#9;$MATCHER$ $VALUE$&#10;}" description="Named request matcher" toReformat="false" toShortenFQNames="false">
+    <variable name="NAME" expression="" defaultValue='"api"' alwaysStopAt="true"/>
+    <variable name="MATCHER" expression="" defaultValue='"path"' alwaysStopAt="true"/>
+    <variable name="VALUE" expression="" defaultValue='"/api/*"' alwaysStopAt="true"/>
+    <context><option name="CADDYFILE" value="true"/></context>
+  </template>
+  <template name="snippet" value="($NAME$) {&#10;&#9;$END$&#10;}" description="Reusable Caddyfile snippet" toReformat="false" toShortenFQNames="false">
+    <variable name="NAME" expression="" defaultValue='"common"' alwaysStopAt="true"/>
+    <context><option name="CADDYFILE" value="true"/></context>
+  </template>
+  <template name="handle_path" value="handle_path $PATH$ {&#10;&#9;reverse_proxy $UPSTREAM$&#10;}" description="Route a stripped path prefix" toReformat="false" toShortenFQNames="false">
+    <variable name="PATH" expression="" defaultValue='"/api/*"' alwaysStopAt="true"/>
+    <variable name="UPSTREAM" expression="" defaultValue='"localhost:8080"' alwaysStopAt="true"/>
+    <context><option name="CADDYFILE" value="true"/></context>
+  </template>
+  <template name="redirwww" value="www.$DOMAIN$ {&#10;&#9;redir https://$DOMAIN${uri} permanent&#10;}" description="Redirect www to the bare domain" toReformat="false" toShortenFQNames="false">
+    <variable name="DOMAIN" expression="" defaultValue='"example.com"' alwaysStopAt="true"/>
+    <context><option name="CADDYFILE" value="true"/></context>
+  </template>
+  <template name="basic_auth" value="basic_auth $PATH$ {&#10;&#9;$USER$ $HASH$&#10;}" description="Basic authentication with a password hash" toReformat="false" toShortenFQNames="false">
+    <variable name="PATH" expression="" defaultValue='"/admin/*"' alwaysStopAt="true"/>
+    <variable name="USER" expression="" defaultValue='"user"' alwaysStopAt="true"/>
+    <variable name="HASH" expression="" defaultValue='"$$2a$$14$$hash-from-caddy-hash-password"' alwaysStopAt="true"/>
+    <context><option name="CADDYFILE" value="true"/></context>
+  </template>
+  <template name="headers" value="header {&#10;&#9;Strict-Transport-Security &quot;max-age=63072000&quot;&#10;&#9;X-Content-Type-Options nosniff&#10;&#9;Referrer-Policy strict-origin-when-cross-origin&#10;&#9;-Server&#10;}" description="Common security response headers" toReformat="false" toShortenFQNames="false">
+    <context><option name="CADDYFILE" value="true"/></context>
+  </template>
+</templateSet>
