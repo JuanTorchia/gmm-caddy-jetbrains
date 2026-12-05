@@ -1,0 +1,118 @@
+<idea-plugin url="https://github.com/JuanTorchia/gmm-caddy-jetbrains">
+    <id>net.gmmhub.caddy</id>
+    <name>Caddyfile (GMM)</name>
+    <vendor email="me@juanchi.dev" url="https://gmmhub.net/">GMM Software Solutions</vendor>
+
+    <description><![CDATA[
+    Caddyfile support with a real language server, free. Catch what <code>caddy adapt</code> would reject while
+    you type: global options in sites, directives in the wrong block, missing matchers and snippets, unknown
+    subdirectives, broken imports, placeholders and braces. Hover documentation links to caddyserver.com.
+    <br/><br/>
+    Features:
+    <ul>
+      <li>Validation for Caddy 2.11.9 directives, global options, nested subdirectives, matchers, snippets, named
+          routes, imports, site addresses and placeholders, with third-party module names configurable per project.</li>
+      <li>TLS lint against Mozilla intermediate or modern profiles and security lint for an exposed admin API,
+          plaintext <code>basic_auth</code>, public <code>tls internal</code>, unrestricted on-demand TLS and
+          Host-controlled upstreams.</li>
+      <li>Certificate hover and diagnostics for expiry, key mismatch, SAN mismatch and chain problems. Private keys
+          are never shown. With <a href="https://plugins.jetbrains.com/plugin/30727-x-509-certificate-viewer">CertView
+          X.509</a> installed, <i>Open in CertView</i> appears above certificate references.</li>
+      <li>Context-aware completion and hover for directives, options, subdirectives, matchers and placeholders.</li>
+      <li>Go to imported files, snippets, named routes, matchers and certificate files; structure view and folding.</li>
+      <li><i>Reformat Code</i> uses the built-in formatter, consistent with <code>caddy fmt</code> without requiring
+          Caddy. <i>Format with caddy fmt</i> is also available when the binary is installed.</li>
+      <li>TextMate highlighting and detection for <code>Caddyfile</code>, <code>Caddyfile.*</code>,
+          <code>Caddyfile-*</code>, <code>*.caddyfile</code>, <code>*.Caddyfile</code> and <code>*.caddy</code>.</li>
+      <li>12 live templates: site, global options, reverse proxy, static site, SPA, PHP-FPM, matcher, snippet,
+          handle path, redirect, basic auth and security headers.</li>
+      <li><i>Tools | Caddyfile | Validate</i> runs <code>caddy validate</code>, links errors to their lines,
+          <i>Adapt to JSON</i> runs <code>caddy adapt</code>, and <i>Format with caddy fmt</i> updates the file.</li>
+      <li>Per-project Caddy version, module names and TLS profile in <code>.idea/gmm-caddy.xml</code>, plus
+          <i>Select Caddy Version</i> and <i>Restart Caddyfile Language Server</i> actions.</li>
+    </ul>
+    All features of the two established JetBrains Caddyfile plugins are covered for free, plus validation,
+    completion, documentation, navigation, lint and certificate insights.
+    <br/><br/>
+    Powered by the same language server as Caddyfile (GMM) for VS Code, version 0.1.0.
+    <br/><br/>
+    <b>Requirements:</b> Node.js 24 or newer runs the bundled language server. The plugin uses <code>node</code>
+    from PATH or the executable set in <i>Settings | Languages &amp; Frameworks | Caddyfile</i>. Without Node.js,
+    TextMate highlighting and live templates still work. The Caddy binary is optional and only needed for the
+    explicit <code>validate</code>, <code>adapt</code> and <code>fmt</code> actions.
+    <br/><br/>
+    Product page:
+    <a href="https://gmmhub.net/products/caddyfile?utm_source=jetbrains-marketplace&amp;utm_medium=listing&amp;utm_campaign=listing-links-202611&amp;utm_content=caddy-jetbrains-product">gmmhub.net</a>
+    · Source and issues: <a href="https://github.com/JuanTorchia/gmm-caddy-jetbrains">GitHub</a>
+    <br/><br/>
+    Need help with Caddy in your team's workflow?
+    <a href="https://gmmhub.net/work-with-gmm?utm_source=jetbrains-marketplace&amp;utm_medium=listing&amp;utm_campaign=listing-links-202611&amp;utm_content=caddy-jetbrains-work">See how to work with GMM</a>.
+    ]]></description>
+
+    <change-notes><![CDATA[
+    <b>0.1.0</b> - first release
+    <ul>
+      <li>Bundles Caddyfile (GMM) language server 0.1.0: validation, completion, hover, navigation, formatting,
+          structure view, TLS/security lint, certificate diagnostics and quick fixes.</li>
+      <li>TextMate highlighting and file detection for standard Caddyfile names, plus 12 live templates.</li>
+      <li>Per-project settings and version selection, language-server restart, CertView integration, and optional
+          <code>caddy validate</code>, <code>caddy adapt</code> and <code>caddy fmt</code> actions.</li>
+    </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lsp</depends>
+    <depends>org.jetbrains.plugins.textmate</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <platform.lsp.integrationProvider implementation="net.gmmhub.caddy.CaddyLspIntegrationProvider"/>
+        <fileType name="textmate"
+                  fileNames="Caddyfile"
+                  patterns="Caddyfile.*;Caddyfile-*;*.caddyfile;*.Caddyfile;*.caddy"/>
+        <fileTypeOverrider implementation="net.gmmhub.caddy.CaddyFileTypeOverrider"/>
+        <textmate.bundleProvider implementation="net.gmmhub.caddy.CaddyTextMateBundleProvider"/>
+        <lang.syntaxHighlighterFactory language="textmate" order="first"
+                                       implementationClass="net.gmmhub.caddy.CaddySyntaxHighlighterFactory"/>
+        <projectConfigurable parentId="language"
+                             instance="net.gmmhub.caddy.CaddyConfigurable"
+                             id="net.gmmhub.caddy.settings"
+                             displayName="Caddyfile"/>
+        <defaultLiveTemplates file="/liveTemplates/Caddyfile.xml"/>
+        <liveTemplateContext contextId="CADDYFILE" implementation="net.gmmhub.caddy.CaddyTemplateContextType"/>
+        <notificationGroup id="Caddyfile (GMM)" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <group id="net.gmmhub.caddy.Tools" text="Caddyfile" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="net.gmmhub.caddy.SelectVersion" class="net.gmmhub.caddy.CaddySelectVersionAction"
+                    text="Select Caddy Version…" description="Choose the Caddy catalog for this project"/>
+            <action id="net.gmmhub.caddy.RestartServer" class="net.gmmhub.caddy.CaddyRestartServerAction"
+                    text="Restart Caddyfile Language Server" description="Restart the bundled language server"/>
+            <separator/>
+            <action id="net.gmmhub.caddy.Validate" class="net.gmmhub.caddy.CaddyValidateAction"
+                    text="Validate (caddy validate)" description="Validate the selected Caddyfile with local Caddy"/>
+            <action id="net.gmmhub.caddy.Adapt" class="net.gmmhub.caddy.CaddyAdaptAction"
+                    text="Adapt to JSON (caddy adapt)" description="Open the adapted JSON configuration"/>
+            <action id="net.gmmhub.caddy.Format" class="net.gmmhub.caddy.CaddyFormatAction"
+                    text="Format with caddy fmt" description="Format the selected Caddyfile with local Caddy"/>
+            <action id="net.gmmhub.caddy.HashPassword" class="net.gmmhub.caddy.CaddyHashPasswordAction"
+                    text="Hash Password for basic_auth" description="Hash a password with local Caddy and copy the result"/>
+        </group>
+        <action id="net.gmmhub.caddy.ValidatePopup" class="net.gmmhub.caddy.CaddyValidateAction"
+                text="Validate Caddyfile" description="Run caddy validate">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+        </action>
+        <action id="net.gmmhub.caddy.AdaptPopup" class="net.gmmhub.caddy.CaddyAdaptAction"
+                text="Adapt Caddyfile to JSON" description="Run caddy adapt">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+        </action>
+        <action id="net.gmmhub.caddy.FormatPopup" class="net.gmmhub.caddy.CaddyFormatAction"
+                text="Format Caddyfile with caddy fmt" description="Run caddy fmt --overwrite">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

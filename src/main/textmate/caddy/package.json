@@ -1,0 +1,23 @@
+{
+  "name": "caddyfile",
+  "version": "0.0.1",
+  "contributes": {
+    "languages": [
+      {
+        "id": "caddyfile",
+        "aliases": ["Caddyfile", "caddyfile", "Caddy"],
+        "extensions": [".caddyfile", ".Caddyfile", ".caddy"],
+        "filenames": ["Caddyfile"],
+        "filenamePatterns": ["Caddyfile.*", "Caddyfile-*", "*.caddyfile", "*.Caddyfile"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "caddyfile",
+        "scopeName": "source.caddyfile",
+        "path": "./syntaxes/caddyfile.tmLanguage.json"
+      }
+    ]
+  }
+}

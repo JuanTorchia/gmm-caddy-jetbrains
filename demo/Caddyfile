@@ -1,0 +1,24 @@
+{
+	email ops@example.com
+	admin 0.0.0.0:2019
+}
+
+example.com {
+	tls {
+		protocols tls1.0 tls1.3
+	}
+
+	basic_auth /admin/* {
+		admin plaintext-password
+	}
+
+	reverse_proxy {host}:8080
+}
+
+(secure_headers) {
+	header {
+		Strict-Transport-Security "max-age=63072000"
+		X-Content-Type-Options nosniff
+		-Server
+	}
+}
