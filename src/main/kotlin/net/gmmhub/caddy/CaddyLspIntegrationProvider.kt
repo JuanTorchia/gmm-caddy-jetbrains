@@ -60,7 +60,7 @@ class CaddyLspIntegrationProvider : LspIntegrationProvider, PluginAware {
             )
             ExecutableLookup.NotOnPath -> notifyNodeUnavailable(
                 project,
-                "Node.js 24 or newer was not found on PATH. Install it or set its path in Caddyfile settings.",
+                "Node.js 22 or newer was not found on PATH. Install it or set its path in Caddyfile settings.",
             )
         }
     }

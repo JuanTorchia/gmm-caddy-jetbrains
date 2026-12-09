@@ -5,7 +5,6 @@ import com.intellij.execution.process.CapturingProcessHandler
 import com.intellij.notification.NotificationAction
 import com.intellij.notification.NotificationType
 import com.intellij.openapi.application.ApplicationManager
-import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.fileEditor.OpenFileDescriptor
 import com.intellij.openapi.fileTypes.PlainTextFileType
 import com.intellij.openapi.options.ShowSettingsUtil
@@ -129,7 +128,7 @@ internal object CaddyConfigTest {
     private fun openAdaptedJson(project: Project, json: String) {
         ApplicationManager.getApplication().invokeLater {
             val file = LightVirtualFile("${project.name}-caddy-adapted.json", PlainTextFileType.INSTANCE, json).apply { isWritable = false }
-            FileEditorManager.getInstance(project).openFile(file, true)
+            CaddyEditors.open(project, file)
         }
     }
 

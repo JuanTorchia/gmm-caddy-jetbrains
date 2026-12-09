@@ -2,7 +2,6 @@ package net.gmmhub.caddy
 
 import com.intellij.ide.plugins.PluginManagerCore
 import com.intellij.openapi.extensions.PluginId
-import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.LocalFileSystem
 import java.net.URI
@@ -27,9 +26,7 @@ internal object CaddyCertView {
     fun open(project: Project, uri: String): Boolean {
         val path = runCatching { Path.of(URI(uri)) }.getOrNull() ?: return false
         val file = LocalFileSystem.getInstance().refreshAndFindFileByNioFile(path) ?: return false
-        val editors = FileEditorManager.getInstance(project)
-        editors.openFile(file, true)
-        editors.setSelectedEditor(file, EDITOR_TYPE_ID)
+        CaddyEditors.open(project, file) { it.setSelectedEditor(file, EDITOR_TYPE_ID) }
         return true
     }
 }
