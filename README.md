@@ -8,7 +8,7 @@
 **Caddyfile support with a real language server, free.** Catch what Caddy would reject while you type, with
 caddyserver.com documentation one hover away.
 
-The plugin bundles the same 0.1.0 language server as the [Caddyfile (GMM) VS Code extension](https://github.com/JuanTorchia/gmm-caddy-vscode). It covers every
+The plugin bundles the same 0.1.2 language server as the [Caddyfile (GMM) VS Code extension](https://github.com/JuanTorchia/gmm-caddy-vscode). It covers every
 feature advertised by the two established JetBrains Caddyfile plugins for free; see
 [the competitive analysis](docs/competitive.md).
 
@@ -43,7 +43,7 @@ Caddyfile, Caddyfile.*, Caddyfile-*, *.caddyfile, *.Caddyfile and *.caddy are re
 ## Requirements
 
 - IntelliJ IDEA, PyCharm, WebStorm, GoLand or another JetBrains IDE based on 2026.1.4 or newer.
-- Node.js 24 or newer from PATH, or configured in **Settings → Languages & Frameworks → Caddyfile**.
+- Node.js 22 or newer from PATH, or configured in **Settings → Languages & Frameworks → Caddyfile**.
 - Optional: Caddy from PATH, or configured in settings, for the explicit validate, adapt, fmt and password commands.
 
 Without Node.js, highlighting, comments and live templates still work. The Caddy binary is never used by the
@@ -73,7 +73,7 @@ The plugin ZIP is written under build/distributions.
 
 ### Bundled language server
 
-src/main/language-server/server.js is built from gmm-caddy-vscode 0.1.0 at the commit pinned in gradle.properties.
+src/main/language-server/server.js is built from gmm-caddy-vscode 0.1.2 at the commit pinned in gradle.properties.
 Its SHA-256 is also pinned and checked by every build. The source repository is not needed by CI or plugin
 users. The TextMate grammar and language configuration come from the same source.
 
