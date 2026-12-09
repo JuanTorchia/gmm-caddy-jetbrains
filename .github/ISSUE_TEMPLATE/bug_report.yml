@@ -1,0 +1,67 @@
+name: Bug report
+description: Report incorrect behavior in the JetBrains plugin.
+title: "fix: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Use a minimal sanitized Caddyfile. Never include credentials, private keys, certificates or full production configs.
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      placeholder: "0.1.2"
+    validations:
+      required: true
+  - type: input
+    id: ide
+    attributes:
+      label: JetBrains IDE and build
+      placeholder: "IntelliJ IDEA 2026.1.4, build 261.26222"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Linux, macOS, Windows]
+    validations:
+      required: true
+  - type: input
+    id: node-version
+    attributes:
+      label: Node.js version
+      placeholder: "22.21.0"
+    validations:
+      required: true
+  - type: input
+    id: caddy-version
+    attributes:
+      label: Caddy version
+      description: Output of `caddy version`, when an explicit Caddy command is involved.
+  - type: dropdown
+    id: feature
+    attributes:
+      label: Feature area
+      options: [Activation, Validation, Completion, Hover, Navigation, Formatting, Certificates, Settings, Live templates, Caddy commands, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Minimal sanitized Caddyfile
+      render: caddyfile
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and relevant logs
+    validations:
+      required: true

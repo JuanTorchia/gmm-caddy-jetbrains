@@ -2,6 +2,7 @@
     <id>net.gmmhub.caddy</id>
     <name>Caddyfile (GMM)</name>
     <vendor email="me@juanchi.dev" url="https://gmmhub.net/">GMM Software Solutions</vendor>
+    <category>Languages</category>
 
     <description><![CDATA[
     Caddyfile support with a real language server, free. Catch what <code>caddy adapt</code> would reject while
@@ -44,12 +45,20 @@
     Product page:
     <a href="https://gmmhub.net/products/caddyfile-jetbrains?utm_source=jetbrains-marketplace&amp;utm_medium=listing&amp;utm_campaign=listing-links-202611&amp;utm_content=caddy-jetbrains-product">gmmhub.net</a>
     · Source and issues: <a href="https://github.com/JuanTorchia/gmm-caddy-jetbrains">GitHub</a>
+    · Questions: <a href="https://github.com/JuanTorchia/gmm-caddy-jetbrains/discussions/categories/q-a">Discussions</a>
     <br/><br/>
     Need help with Caddy in your team's workflow?
     <a href="https://gmmhub.net/work-with-gmm?utm_source=jetbrains-marketplace&amp;utm_medium=listing&amp;utm_campaign=listing-links-202611&amp;utm_content=caddy-jetbrains-work">See how to work with GMM</a>.
     ]]></description>
 
     <change-notes><![CDATA[
+    <b>0.1.2</b>
+    <ul>
+      <li>Adds realistic, CI-checked examples for completion, imports, diagnostics and certificate paths.</li>
+      <li>Adds compatibility, configuration, troubleshooting, support and contribution guidance.</li>
+      <li>Links Marketplace users to the product page, sibling editor extension and GitHub Discussions.</li>
+    </ul>
+    <br/>
     <b>0.1.1</b>
     <ul>
       <li>Updates the bundled language server to 0.1.2.</li>

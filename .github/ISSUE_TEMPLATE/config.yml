@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question
+    url: https://github.com/JuanTorchia/gmm-caddy-jetbrains/discussions/categories/q-a
+    about: Get installation and usage help in GitHub Discussions.
+  - name: Security vulnerability
+    url: https://github.com/JuanTorchia/gmm-caddy-jetbrains/security/advisories/new
+    about: Report vulnerabilities privately.
+  - name: Support guidance
+    url: https://github.com/JuanTorchia/gmm-caddy-jetbrains/blob/main/SUPPORT.md
+    about: Check where to ask questions and report problems.

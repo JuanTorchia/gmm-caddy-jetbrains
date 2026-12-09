@@ -16,7 +16,27 @@ Built and maintained by [Juan Torchia](https://github.com/JuanTorchia) as part o
 [GMM Software Solutions](https://gmmhub.net/). Product page:
 [gmmhub.net/products/caddyfile-jetbrains](https://gmmhub.net/products/caddyfile-jetbrains).
 
+## Install and compatibility
+
+- [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37054-caddyfile-gmm-) — in the IDE, open **Settings → Plugins → Marketplace** and search for **Caddyfile (GMM)**.
+- [GMM product page](https://gmmhub.net/products/caddyfile-jetbrains) — overview, support and links for both editor families.
+- [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=gmm.gmm-caddy-vscode) and [Open VSX](https://open-vsx.org/extension/gmm/gmm-caddy-vscode) — the sibling extension for VS Code, VSCodium, Cursor, Windsurf, Gitpod and Eclipse Theia.
+
+Compatible with IntelliJ IDEA, PyCharm, WebStorm, GoLand and other JetBrains IDEs
+using build **261.26222 or newer** (the 2026.1.4 platform line). The plugin has no
+upper build limit; every release is verified against the earliest supported build
+and current IntelliJ IDEA and PyCharm platform lines.
+
 ## Features
+
+Open the small projects in [`examples/`](examples/README.md) to try each feature:
+
+| Feature | Example |
+| --- | --- |
+| Completion, hover documentation, structure, folding and formatting | [`secure-reverse-proxy/Caddyfile`](examples/secure-reverse-proxy/Caddyfile) |
+| Imports, snippets, navigation and matchers | [`imports/Caddyfile`](examples/imports/Caddyfile) |
+| Structural diagnostics, TLS/security lint and quick fixes | [`diagnostics/Caddyfile`](examples/diagnostics/Caddyfile) |
+| Certificate paths and missing-file diagnostics | [`certificates/Caddyfile`](examples/certificates/Caddyfile) |
 
 - Validation for directives, global options, nested subdirectives, site addresses, matchers, snippets, named
   routes, imports, placeholders and block structure.
@@ -49,16 +69,55 @@ Caddyfile, Caddyfile.*, Caddyfile-*, *.caddyfile, *.Caddyfile and *.caddy are re
 Without Node.js, highlighting, comments and live templates still work. The Caddy binary is never used by the
 language server and no command runs unless the user invokes it.
 
-## Install
-
-From the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37054-caddyfile-gmm-): **Settings → Plugins →
-Marketplace**, search for **Caddyfile (GMM)**.
-
 ## Settings
 
 Project settings are stored in .idea/gmm-caddy.xml so teams can share the Caddy catalog version, module names and
 Mozilla TLS profile. Application settings control the executable paths, diagnostics, completion, TLS/security
 rules, certificate reading and CertView CodeLens.
+
+The table below mirrors `CaddySettings.SettingsState` and the UI in
+[`CaddyConfigurable.kt`](src/main/kotlin/net/gmmhub/caddy/CaddyConfigurable.kt).
+
+| Setting | Scope | Default | Purpose |
+| --- | --- | --- | --- |
+| Caddy version | Project | `2.11.9` | Catalog used for validation, completion and hover. |
+| Ignored module names | Project / application | Empty | Custom names that are not reported as unknown. |
+| Mozilla TLS profile | Project / application | `intermediate` | Select `intermediate` or `modern` lint rules. |
+| Node.js executable | Application | `node` from `PATH` | Runtime for the bundled language server. |
+| caddy executable | Application | `caddy` from `PATH` | Used only by explicit validate, adapt, fmt and password actions. |
+| Validate Caddyfiles | Application | On | Structural and placement diagnostics. |
+| Report unknown directives | Application | On | Warn about names outside standard Caddy and the allowlist. |
+| Report missing imported and certificate files | Application | On | Information diagnostics for unresolved paths. |
+| Report unknown request placeholders | Application | On | Catch likely placeholder typos. |
+| TLS lint / disabled TLS rules | Application | On / empty | Mozilla TLS checks and global rule suppression. |
+| Security lint / disabled security rules | Application | On / empty | Conservative Caddy-specific security checks and suppression. |
+| Inspect certificates and keys | Application | On | Expiry, key, SAN and chain checks. |
+| Warn days before expiry | Application | `30` | Certificate expiry warning window. |
+| Read certificates outside the project | Application | Off | Opt in to local paths such as `/etc/letsencrypt`. |
+| Complete directives and values | Application | On | Context-aware language-server completion. |
+| Show Open in CertView | Application | On | CodeLens when CertView X.509 is installed. |
+
+## FAQ and troubleshooting
+
+**Why is there highlighting but no diagnostics or completion?** The language
+server needs Node.js 22 or newer. Configure it in **Settings → Languages &
+Frameworks → Caddyfile**, restart the language server and check IDE notifications.
+
+**Why is a custom module reported as unknown?** Add its names to **Ignored module
+names** for the project so the team shares them, or at application scope for your
+machine.
+
+**Why do validate, adapt or fmt fail while editing works?** Those explicit actions
+use a local Caddy binary; the language server does not. Configure the Caddy
+executable or use the bundled formatter and validation.
+
+**Why are certificate paths not inspected?** Files outside the project are skipped
+unless **Read certificates outside the project** is enabled. Only opt in for
+projects you trust.
+
+**Where should I ask for help?** Use
+[GitHub Discussions](https://github.com/JuanTorchia/gmm-caddy-jetbrains/discussions/categories/q-a).
+Use the bug form for reproducible failures and [SECURITY.md](SECURITY.md) for vulnerabilities.
 
 ## Development
 
@@ -70,6 +129,10 @@ Requirements: JDK 21. Gradle toolchains can provision it.
     ./gradlew runIde
 
 The plugin ZIP is written under build/distributions.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md),
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md) and
+[SUPPORT.md](SUPPORT.md) before contributing or reporting sensitive problems.
 
 ### Bundled language server
 
