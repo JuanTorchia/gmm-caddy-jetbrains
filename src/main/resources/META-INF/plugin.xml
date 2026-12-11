@@ -35,7 +35,7 @@
     All features of the two established JetBrains Caddyfile plugins are covered for free, plus validation,
     completion, documentation, navigation, lint and certificate insights.
     <br/><br/>
-    Powered by the same language server as Caddyfile (GMM) for VS Code, version 0.1.2.
+    Powered by the same language server as Caddyfile (GMM) for VS Code, version 0.1.3.
     <br/><br/>
     <b>Requirements:</b> Node.js 22 or newer runs the bundled language server. The plugin uses <code>node</code>
     from PATH or the executable set in <i>Settings | Languages &amp; Frameworks | Caddyfile</i>. Without Node.js,
@@ -52,6 +52,11 @@
     ]]></description>
 
     <change-notes><![CDATA[
+    <b>0.1.3</b>
+    <ul>
+      <li>Bundles Caddyfile (GMM) language server 0.1.3.</li>
+    </ul>
+    <br/>
     <b>0.1.2</b>
     <ul>
       <li>Adds realistic, CI-checked examples for completion, imports, diagnostics and certificate paths.</li>
