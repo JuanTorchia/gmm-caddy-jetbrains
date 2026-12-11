@@ -8,7 +8,7 @@
 **Caddyfile support with a real language server, free.** Catch what Caddy would reject while you type, with
 caddyserver.com documentation one hover away.
 
-The plugin bundles the same 0.1.2 language server as the [Caddyfile (GMM) VS Code extension](https://github.com/JuanTorchia/gmm-caddy-vscode). It covers every
+The plugin bundles the same 0.1.3 language server as the [Caddyfile (GMM) VS Code extension](https://github.com/JuanTorchia/gmm-caddy-vscode). It covers every
 feature advertised by the two established JetBrains Caddyfile plugins for free; see
 [the competitive analysis](docs/competitive.md).
 
@@ -136,7 +136,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md),
 
 ### Bundled language server
 
-src/main/language-server/server.js is built from gmm-caddy-vscode 0.1.2 at the commit pinned in gradle.properties.
+src/main/language-server/server.js is built from gmm-caddy-vscode 0.1.3 at the commit pinned in gradle.properties.
 Its SHA-256 is also pinned and checked by every build. The source repository is not needed by CI or plugin
 users. The TextMate grammar and language configuration come from the same source.
 

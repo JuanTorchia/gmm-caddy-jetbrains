@@ -5,6 +5,13 @@ All notable changes to the plugin are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-11
+
+### Changed
+
+- Bundle Caddyfile (GMM) language server 0.1.3.
+- Fail a weekly CI check when Open VSX has a newer `gmm-caddy-vscode` than the bundled server.
+
 ## [0.1.2] - 2026-12-09
 
 ### Added
