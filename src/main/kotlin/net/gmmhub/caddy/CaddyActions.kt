@@ -1,5 +1,6 @@
 package net.gmmhub.caddy
 
+import com.intellij.ide.BrowserUtil
 import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.actionSystem.CommonDataKeys
@@ -88,5 +89,32 @@ class CaddyHashPasswordAction : CaddyProjectAction() {
             null,
         ) ?: return
         if (password.isNotEmpty()) CaddyConfigTest.hashPassword(project, password)
+    }
+}
+
+internal object CaddyLinks {
+    const val REPOSITORY = "https://github.com/JuanTorchia/gmm-caddy-jetbrains"
+    const val NEW_ISSUE = "$REPOSITORY/issues/new/choose"
+    const val DISCUSSIONS = "$REPOSITORY/discussions"
+    const val REVIEWS = "https://plugins.jetbrains.com/plugin/37054-caddyfile-gmm-/reviews"
+}
+
+/** Help menu entry that opens the repository to star it, report an issue or ask a question. */
+class CaddyGitHubAction : DumbAwareAction() {
+    private val destinations = linkedMapOf(
+        "Star on GitHub" to CaddyLinks.REPOSITORY,
+        "Report an Issue" to CaddyLinks.NEW_ISSUE,
+        "Ask in GitHub Discussions" to CaddyLinks.DISCUSSIONS,
+    )
+
+    override fun getActionUpdateThread(): ActionUpdateThread = ActionUpdateThread.BGT
+
+    override fun actionPerformed(e: AnActionEvent) {
+        JBPopupFactory.getInstance()
+            .createPopupChooserBuilder(destinations.keys.toList())
+            .setTitle("Caddyfile (GMM) on GitHub")
+            .setItemChosenCallback { BrowserUtil.browse(destinations.getValue(it)) }
+            .createPopup()
+            .showInBestPositionFor(e.dataContext)
     }
 }

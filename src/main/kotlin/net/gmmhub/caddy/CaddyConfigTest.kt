@@ -105,6 +105,7 @@ internal object CaddyConfigTest {
                 val result = CapturingProcessHandler(commandLine).runProcessWithProgressIndicator(indicator, TIMEOUT_MS)
                 val output = (result.stderr + if (operation == Operation.ADAPT && result.exitCode == 0) "" else result.stdout).trim()
                 if (result.exitCode == 0 && !result.isTimeout) {
+                    CaddyRatingPrompt.getInstance().onSuccessfulUse(project)
                     when (operation) {
                         Operation.ADAPT -> openAdaptedJson(project, result.stdout)
                         Operation.FORMAT -> {
