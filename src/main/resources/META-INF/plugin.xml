@@ -57,6 +57,12 @@
     ]]></description>
 
     <change-notes><![CDATA[
+    <b>0.1.6</b>
+    <ul>
+      <li>Fixes highlighting after a matcher with a placeholder, such as <code>@host host {$DOMAIN}</code>: the site block no longer ends early.</li>
+      <li>Highlights <code>{$DOMAIN:localhost} {</code> site addresses and the directive that opens a nested block.</li>
+    </ul>
+    <br/>
     <b>0.1.5</b>
     <ul>
       <li>Adds <i>Help | Caddyfile (GMM): Star on GitHub / Report Issue</i>.</li>
