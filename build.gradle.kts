@@ -21,7 +21,7 @@ plugins {
 }
 
 group = "net.gmmhub"
-version = project.findProperty("pluginVersion")?.toString() ?: "0.1.3"
+version = project.findProperty("pluginVersion")?.toString() ?: "0.1.4"
 
 repositories {
     mavenCentral()
@@ -133,8 +133,8 @@ intellijPlatform {
             } else {
                 // Earliest supported platform plus the current IntelliJ/PyCharm platform line.
                 create(IntelliJPlatformType.IntellijIdea, "2026.1.4")
-                create(IntelliJPlatformType.IntellijIdea, "263.7307.44")
-                create(IntelliJPlatformType.PyCharm, "263.7307.50")
+                create(IntelliJPlatformType.IntellijIdea, "263.8311.190")
+                create(IntelliJPlatformType.PyCharm, "263.8311.194")
             }
         }
     }

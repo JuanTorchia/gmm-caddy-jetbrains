@@ -5,6 +5,16 @@ All notable changes to the plugin are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-13
+
+### Fixed
+
+- Bundle Caddyfile (GMM) language server 0.1.4: a file imported by another Caddyfile (for example `sites/*` imported by the main `Caddyfile`) no longer reports `undefined-snippet` or `undefined-named-route` for snippets and routes that its importers define.
+
+### Changed
+
+- Run the Plugin Verifier against the latest stable 2026.3.1 builds (IntelliJ IDEA 263.8311.190, PyCharm 263.8311.194) instead of 263.7307.
+
 ## [0.1.3] - 2026-12-11
 
 ### Changed
@@ -40,6 +50,8 @@ All notable changes to the plugin are documented here. The format follows
 
 - First public release with validation, completion, hover documentation, navigation, formatting, TLS/security lint, certificate checks, live templates and optional Caddy commands.
 
-[Unreleased]: https://github.com/JuanTorchia/gmm-caddy-jetbrains/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/JuanTorchia/gmm-caddy-jetbrains/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/JuanTorchia/gmm-caddy-jetbrains/compare/v0.1.3...v0.1.4
+[0.1.3]: https://github.com/JuanTorchia/gmm-caddy-jetbrains/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/JuanTorchia/gmm-caddy-jetbrains/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/JuanTorchia/gmm-caddy-jetbrains/releases/tag/v0.1.1
