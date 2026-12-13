@@ -1,13 +1,16 @@
 <idea-plugin url="https://github.com/JuanTorchia/gmm-caddy-jetbrains">
     <id>net.gmmhub.caddy</id>
     <name>Caddyfile (GMM)</name>
-    <vendor email="me@juanchi.dev" url="https://gmmhub.net/">GMM Software Solutions</vendor>
+    <vendor email="me@juanchi.dev" url="https://github.com/JuanTorchia/gmm-caddy-jetbrains">GMM Software Solutions</vendor>
     <category>Languages</category>
 
     <description><![CDATA[
     Caddyfile support with a real language server, free. Catch what <code>caddy adapt</code> would reject while
     you type: global options in sites, directives in the wrong block, missing matchers and snippets, unknown
     subdirectives, broken imports, placeholders and braces. Hover documentation links to caddyserver.com.
+    <br/><br/>
+    Open source <a href="https://github.com/JuanTorchia/gmm-caddy-jetbrains">on GitHub</a>. If it helps you, a star
+    helps others find it.
     <br/><br/>
     Features:
     <ul>
@@ -33,7 +36,9 @@
           <i>Select Caddy Version</i> and <i>Restart Caddyfile Language Server</i> actions.</li>
     </ul>
     All features of the two established JetBrains Caddyfile plugins are covered for free, plus validation,
-    completion, documentation, navigation, lint and certificate insights.
+    completion, documentation, navigation, lint and certificate insights. Every feature is free (MIT, no paid
+    tier); see <a href="https://github.com/JuanTorchia/gmm-caddy-jetbrains#how-it-compares">how it compares</a>
+    with the other Caddyfile plugins on Marketplace.
     <br/><br/>
     Powered by the same language server as Caddyfile (GMM) for VS Code, version 0.1.4.
     <br/><br/>
@@ -52,6 +57,12 @@
     ]]></description>
 
     <change-notes><![CDATA[
+    <b>0.1.5</b>
+    <ul>
+      <li>Adds <i>Help | Caddyfile (GMM): Star on GitHub / Report Issue</i>.</li>
+      <li>Rarely asks for a rating or a GitHub star: never in the first session, at most twice, only after several days of use, with <i>Later</i> and <i>Don't ask again</i>. No telemetry.</li>
+    </ul>
+    <br/>
     <b>0.1.4</b>
     <ul>
       <li>Bundles Caddyfile (GMM) language server 0.1.4: a file imported by another Caddyfile no longer reports snippets and named routes that its importers define.</li>
@@ -108,6 +119,11 @@
         <notificationGroup id="Caddyfile (GMM)" displayType="BALLOON"/>
     </extensions>
 
+    <applicationListeners>
+        <listener class="net.gmmhub.caddy.CaddyRatingSaveListener"
+                  topic="com.intellij.openapi.fileEditor.FileDocumentManagerListener"/>
+    </applicationListeners>
+
     <actions>
         <group id="net.gmmhub.caddy.Tools" text="Caddyfile" popup="true">
             <add-to-group group-id="ToolsMenu" anchor="last"/>
@@ -139,6 +155,11 @@
                 text="Format Caddyfile with caddy fmt" description="Run caddy fmt --overwrite">
             <add-to-group group-id="EditorPopupMenu" anchor="last"/>
             <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+        </action>
+        <action id="net.gmmhub.caddy.GitHub" class="net.gmmhub.caddy.CaddyGitHubAction"
+                text="Caddyfile (GMM): Star on GitHub / Report Issue"
+                description="Open the Caddyfile (GMM) repository to star it, report an issue or ask a question">
+            <add-to-group group-id="HelpMenu" anchor="last"/>
         </action>
     </actions>
 </idea-plugin>

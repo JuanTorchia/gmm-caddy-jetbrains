@@ -4,13 +4,16 @@
 [![Downloads](https://img.shields.io/jetbrains/plugin/d/37054?label=Downloads)](https://plugins.jetbrains.com/plugin/37054-caddyfile-gmm-)
 [![Build](https://github.com/JuanTorchia/gmm-caddy-jetbrains/actions/workflows/build.yml/badge.svg)](https://github.com/JuanTorchia/gmm-caddy-jetbrains/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/JuanTorchia/gmm-caddy-jetbrains?style=social)](https://github.com/JuanTorchia/gmm-caddy-jetbrains)
 
 **Caddyfile support with a real language server, free.** Catch what Caddy would reject while you type, with
 caddyserver.com documentation one hover away.
 
+Open source on GitHub. If it helps you, [a star](https://github.com/JuanTorchia/gmm-caddy-jetbrains) helps others find it.
+
 The plugin bundles the same 0.1.4 language server as the [Caddyfile (GMM) VS Code extension](https://github.com/JuanTorchia/gmm-caddy-vscode). It covers every
 feature advertised by the two established JetBrains Caddyfile plugins for free; see
-[the competitive analysis](docs/competitive.md).
+[how it compares](#how-it-compares).
 
 Built and maintained by [Juan Torchia](https://github.com/JuanTorchia) as part of
 [GMM Software Solutions](https://gmmhub.net/). Product page:
@@ -55,6 +58,27 @@ Open the small projects in [`examples/`](examples/README.md) to try each feature
 ![Caddyfile settings](https://raw.githubusercontent.com/JuanTorchia/gmm-caddy-jetbrains/main/screenshots/02-settings.png)
 
 These are repository-hosted HTTPS images, so Marketplace rendering never depends on a developer machine path.
+
+## How it compares
+
+Every Caddyfile plugin on JetBrains Marketplace as of December 2026, from each listing, the Marketplace API and the
+public repositories (checked 2026-12-13). Features are those each plugin advertises; all are good choices for
+different needs.
+
+| Plugin | Price | Latest Marketplace release | Advertised features | Source |
+| --- | --- | --- | --- | --- |
+| **Caddyfile (GMM)** | Free, MIT | 0.1.4 (2026-12) | Language-server validation, completion, hover docs, navigation, formatting, TLS/security lint, certificate diagnostics, quick fixes, live templates, `caddy validate`/`adapt`/`fmt` | [GitHub](https://github.com/JuanTorchia/gmm-caddy-jetbrains), maintained |
+| [Caddyfile support](https://plugins.jetbrains.com/plugin/27362-caddyfile-support) (xepozz) | Free | 2026.2.0 (2026-07-06) | Syntax highlighting; scaffolding, pattern matching and inspections listed as "soon" | [GitHub](https://github.com/j-plugins/caddy-plugin), last commit 2026-08-12 |
+| [Caddyfile](https://plugins.jetbrains.com/plugin/24642-caddyfile) (allape) | Free | 0.7.0-beta.1 (2025-08-07) | Highlighting, reformatting, code blocks, commenter, password hashing; the README adds completion, documentation and find usages for matchers and snippets | [GitHub](https://github.com/allape/IDEA-Caddyfile-plugin), actively maintained (last commit 2026-12-09) |
+| [Caddyfile Pro](https://plugins.jetbrains.com/plugin/32813-caddyfile-pro) (for2na) | Paid, 30-day trial | 2026.1.1 (2026-07-09) | Completion, inline docs, placeholders, unknown/duplicate checks, `caddy fmt`-style formatting, folding, structure view, live templates | Not listed |
+| [Caddyfile Studio](https://plugins.jetbrains.com/plugin/36370-caddyfile-studio) (OpsToolkit) | Freemium | 1.0.1 (2026-11-22) | Free: highlighting, formatting, folding, structure view, navigation, rename. Licensed: completion, quick docs, inspections with quick fixes | Not listed |
+| [Caddyfile Atlas](https://plugins.jetbrains.com/plugin/36623-caddyfile-atlas) (Jules Imbert) | Freemium | 2026.1.0 (2026-11-30) | Highlighting, error-tolerant parsing, completion, navigation, formatting, inspections with quick fixes, hover docs | Not listed |
+| [Caddyfile Studio by Digiverse](https://plugins.jetbrains.com/plugin/36638-caddyfile-studio-by-digiverse) | Freemium | 1.0.1 (2026-12-01) | Free: highlighting, formatting, folding, structure view, parser errors. Pro: completion, docs, inspections, navigation, `caddy validate` | Not listed |
+
+Why this plugin: every feature is free and open source, it shares its language server with the
+[VS Code extension](https://github.com/JuanTorchia/gmm-caddy-vscode), and none of the other listings advertise
+TLS/security lint or certificate diagnostics. If you need something else, pick what fits; the
+[feature mapping](docs/competitive.md) covers the two oldest plugins in detail.
 
 ## File detection
 
@@ -114,6 +138,11 @@ executable or use the bundled formatter and validation.
 **Why are certificate paths not inspected?** Files outside the project are skipped
 unless **Read certificates outside the project** is enabled. Only opt in for
 projects you trust.
+
+**Will the plugin ask me for a rating?** At most twice, never in the first session, and only after you have
+validated, formatted or saved Caddyfiles on at least five days over two weeks. The notification offers **Rate**,
+**Star on GitHub**, **Later** and **Don't ask again**; nothing is sent anywhere. The same links are always in
+**Help → Caddyfile (GMM): Star on GitHub / Report Issue**.
 
 **Where should I ask for help?** Use
 [GitHub Discussions](https://github.com/JuanTorchia/gmm-caddy-jetbrains/discussions/categories/q-a).

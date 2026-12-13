@@ -5,6 +5,18 @@ All notable changes to the plugin are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-13
+
+### Added
+
+- Add **Help → Caddyfile (GMM): Star on GitHub / Report Issue** to open the repository, the issue forms or Discussions.
+- Ask for a Marketplace rating or a GitHub star at most twice, never in the first session and only after Caddyfiles were validated, formatted or saved on five days over two weeks, with **Later** and **Don't ask again**. No telemetry.
+- Compare every Caddyfile plugin on JetBrains Marketplace in the README.
+
+### Changed
+
+- Point the Marketplace vendor link to the GitHub repository.
+
 ## [0.1.4] - 2026-12-13
 
 ### Fixed
@@ -50,7 +62,8 @@ All notable changes to the plugin are documented here. The format follows
 
 - First public release with validation, completion, hover documentation, navigation, formatting, TLS/security lint, certificate checks, live templates and optional Caddy commands.
 
-[Unreleased]: https://github.com/JuanTorchia/gmm-caddy-jetbrains/compare/v0.1.4...HEAD
+[Unreleased]: https://github.com/JuanTorchia/gmm-caddy-jetbrains/compare/v0.1.5...HEAD
+[0.1.5]: https://github.com/JuanTorchia/gmm-caddy-jetbrains/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/JuanTorchia/gmm-caddy-jetbrains/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/JuanTorchia/gmm-caddy-jetbrains/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/JuanTorchia/gmm-caddy-jetbrains/compare/v0.1.1...v0.1.2
