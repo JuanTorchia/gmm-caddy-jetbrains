@@ -5,6 +5,12 @@ All notable changes to the plugin are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-14
+
+### Added
+
+- Bundle the Caddyfile language server 0.3.0. It warns when a static import supplies too few arguments for a local snippet and offers a quick fix to migrate `{args.0}` to `{args[0]}`.
+
 ## [0.1.6] - 2026-12-13
 
 ### Fixed

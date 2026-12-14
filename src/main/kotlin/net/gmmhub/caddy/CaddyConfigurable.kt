@@ -84,7 +84,7 @@ class CaddyConfigurable(private val project: Project) : BoundConfigurable("Caddy
                         .comment("Includes imports and certificate files. Turn off when they only exist on the server.")
                 }
                 row {
-                    checkBox("Report unknown request placeholders")
+                    checkBox("Check request placeholders and snippet arguments")
                         .bindSelected(settings::validatePlaceholders)
                 }
             }

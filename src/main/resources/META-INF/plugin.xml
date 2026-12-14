@@ -40,7 +40,7 @@
     tier); see <a href="https://github.com/JuanTorchia/gmm-caddy-jetbrains#how-it-compares">how it compares</a>
     with the other Caddyfile plugins on Marketplace.
     <br/><br/>
-    Powered by the same language server as Caddyfile (GMM) for VS Code, version 0.1.4.
+    Powered by the same language server as Caddyfile (GMM) for VS Code, version 0.3.0.
     <br/><br/>
     <b>Requirements:</b> Node.js 22 or newer runs the bundled language server. The plugin uses <code>node</code>
     from PATH or the executable set in <i>Settings | Languages &amp; Frameworks | Caddyfile</i>. Without Node.js,
@@ -57,6 +57,11 @@
     ]]></description>
 
     <change-notes><![CDATA[
+    <b>0.2.0</b>
+    <ul>
+      <li>Flags missing arguments on static imports of local snippets and offers a quick fix for deprecated <code>{args.0}</code> syntax.</li>
+    </ul>
+    <br/>
     <b>0.1.6</b>
     <ul>
       <li>Fixes highlighting after a matcher with a placeholder, such as <code>@host host {$DOMAIN}</code>: the site block no longer ends early.</li>
