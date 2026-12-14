@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -109,6 +110,43 @@ function waitForDiagnostics(uri) {
   });
 }
 
+async function checkSnippetArguments() {
+  const uri = pathToFileURL(path.join(examples, 'snippet-arguments.Caddyfile')).href;
+  const text = `(greet) {
+  respond "{args.0} {args[1]}"
+}
+(proxy) {
+  reverse_proxy {args[1:]}
+}
+example.com {
+  import greet one two
+  import greet "one two"
+  import greet {args[:]}
+  import {$TARGET} one
+  import proxy one
+}
+(first) {
+  respond {args[0]}
+}
+other.example.com {
+  import first hello
+}`;
+  notify('textDocument/didOpen', { textDocument: { uri, languageId: 'caddyfile', version: 1, text } });
+  const findings = await waitForDiagnostics(uri);
+  assert.deepEqual(findings.map((d) => d.code).sort(), ['deprecated-snippet-argument', 'missing-snippet-argument']);
+  const missing = findings.find((d) => d.code === 'missing-snippet-argument');
+  assert.deepEqual(missing.range, { start: { line: 8, character: 9 }, end: { line: 8, character: 14 } });
+  const legacy = findings.find((d) => d.code === 'deprecated-snippet-argument');
+  const range = { start: { line: 1, character: 11 }, end: { line: 1, character: 19 } };
+  assert.deepEqual(legacy.range, range);
+  const fixes = await request('textDocument/codeAction', {
+    textDocument: { uri }, range, context: { diagnostics: [legacy] },
+  });
+  assert.deepEqual(fixes.map((fix) => fix.edit.changes[uri]), [[{ range, newText: '{args[0]}' }]]);
+  notify('textDocument/didClose', { textDocument: { uri } });
+  console.log('Checked local snippet argument diagnostics and migration edit');
+}
+
 function expected(text) {
   return [...text.matchAll(/# EXPECT:\s*([^\n]+)/g)]
     .flatMap((match) => match[1].trim().split(/\s+/))
@@ -139,6 +177,7 @@ try {
     console.log(`Checked ${relative}: ${actual.length ? actual.join(', ') : 'no diagnostics'}`);
   }
 
+  await checkSnippetArguments();
   await request('shutdown', null);
   notify('exit');
   child.stdin.end();
