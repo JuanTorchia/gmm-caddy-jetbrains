@@ -11,7 +11,7 @@ caddyserver.com documentation one hover away.
 
 Open source on GitHub. If it helps you, [a star](https://github.com/JuanTorchia/gmm-caddy-jetbrains) helps others find it.
 
-The plugin bundles the same 0.3.0 language server as the [Caddyfile (GMM) VS Code extension](https://github.com/JuanTorchia/gmm-caddy-vscode). It covers every
+The plugin bundles the same 0.4.0 language server as the [Caddyfile (GMM) VS Code extension](https://github.com/JuanTorchia/gmm-caddy-vscode). It covers every
 feature advertised by the two established JetBrains Caddyfile plugins for free; see
 [how it compares](#how-it-compares).
 
@@ -46,6 +46,9 @@ Open the small projects in [`examples/`](examples/README.md) to try each feature
 - Each static import of a snippet defined earlier in the same file is checked separately. For example,
   `import greet hello` supplies `{args[0]}` but leaves `{args[1]}` missing. Use the quick fix on `{args.0}`
   to migrate it to `{args[0]}`. The check skips variadic slices, dynamic targets or arguments and duplicate definitions.
+- Sites with the same hosts and port and different `client_auth`, such as `example.com` and `example.com:443`, are
+  errors (Caddy 2.11.9 rejects them). A host with its own site and no `client_auth` next to a `*.example.com` that sets
+  it gets a security lint note, since Caddy 2.11.6 no longer applies the wildcard's mTLS to it.
 - Context-aware completion and hover documentation for standard Caddy 2.11.9.
 - TLS lint against Mozilla intermediate or modern profiles and Caddy-specific security lint.
 - Certificate hover and diagnostics for expiry, key mismatch, SAN mismatch and chain problems.
@@ -168,7 +171,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md),
 
 ### Bundled language server
 
-src/main/language-server/server.js is built from gmm-caddy-vscode 0.3.0 at the commit pinned in gradle.properties.
+src/main/language-server/server.js is built from gmm-caddy-vscode 0.4.0 at the commit pinned in gradle.properties.
 Its SHA-256 is also pinned and checked by every build. The source repository is not needed by CI or plugin
 users. The TextMate grammar and language configuration come from the same source.
 

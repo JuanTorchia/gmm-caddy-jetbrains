@@ -204,7 +204,7 @@ class CaddySettings : SimplePersistentStateComponent<CaddySettings.SettingsState
 
         val SECURITY_RULES = listOf(
             "sec-admin-exposed", "sec-basic-auth-plaintext", "sec-internal-ca-public",
-            "sec-on-demand-unrestricted", "sec-proxy-host-placeholder",
+            "sec-on-demand-unrestricted", "sec-proxy-host-placeholder", "sec-client-auth-not-inherited",
         )
 
         private val SEPARATORS = Regex("""[\s,;]+""")

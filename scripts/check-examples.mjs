@@ -147,6 +147,44 @@ other.example.com {
   console.log('Checked local snippet argument diagnostics and migration edit');
 }
 
+async function checkClientAuth() {
+  const uri = pathToFileURL(path.join(examples, 'client-auth.Caddyfile')).href;
+  const text = `example.com {
+  tls {
+    client_auth {
+      mode request
+    }
+  }
+  respond ok
+}
+example.com:443 {
+  tls {
+    client_auth {
+      mode require_and_verify
+    }
+  }
+  respond ok
+}
+*.example.org {
+  tls {
+    client_auth {
+      mode require_and_verify
+    }
+  }
+  respond ok
+}
+public.example.org {
+  respond ok
+}`;
+  notify('textDocument/didOpen', { textDocument: { uri, languageId: 'caddyfile', version: 1, text } });
+  const findings = await waitForDiagnostics(uri);
+  assert.deepEqual(findings.map((d) => d.code).sort(), ['client-auth-conflict', 'sec-client-auth-not-inherited']);
+  assert.equal(findings.find((d) => d.code === 'client-auth-conflict').range.start.line, 10);
+  assert.equal(findings.find((d) => d.code === 'sec-client-auth-not-inherited').range.start.line, 24);
+  notify('textDocument/didClose', { textDocument: { uri } });
+  console.log('Checked client_auth conflict and wildcard inheritance diagnostics');
+}
+
 function expected(text) {
   return [...text.matchAll(/# EXPECT:\s*([^\n]+)/g)]
     .flatMap((match) => match[1].trim().split(/\s+/))
@@ -178,6 +216,7 @@ try {
   }
 
   await checkSnippetArguments();
+  await checkClientAuth();
   await request('shutdown', null);
   notify('exit');
   child.stdin.end();

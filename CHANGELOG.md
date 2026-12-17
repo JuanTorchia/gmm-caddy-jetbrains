@@ -5,6 +5,12 @@ All notable changes to the plugin are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-17
+
+### Added
+
+- Bundle the Caddyfile language server 0.4.0. It reports sites with the same hosts and port and different `client_auth` (`client-auth-conflict`), and a host with its own site that does not inherit a wildcard site's `client_auth` (`sec-client-auth-not-inherited`, listed under disabled security rules).
+
 ## [0.2.0] - 2026-12-14
 
 ### Added
