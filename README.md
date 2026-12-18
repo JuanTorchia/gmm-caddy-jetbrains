@@ -1,4 +1,4 @@
-# Caddyfile (GMM) for JetBrains IDEs
+# Caddy Caddyfile (GMM) for JetBrains IDEs
 
 [![JetBrains Marketplace](https://img.shields.io/jetbrains/plugin/v/37054?label=JetBrains%20Marketplace&logo=jetbrains)](https://plugins.jetbrains.com/plugin/37054-caddyfile-gmm-)
 [![Downloads](https://img.shields.io/jetbrains/plugin/d/37054?label=Downloads)](https://plugins.jetbrains.com/plugin/37054-caddyfile-gmm-)
@@ -21,7 +21,7 @@ Built and maintained by [Juan Torchia](https://github.com/JuanTorchia) as part o
 
 ## Install and compatibility
 
-- [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37054-caddyfile-gmm-) — in the IDE, open **Settings → Plugins → Marketplace** and search for **Caddyfile (GMM)**.
+- [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37054-caddyfile-gmm-) — in the IDE, open **Settings → Plugins → Marketplace** and search for **Caddy Caddyfile (GMM)**.
 - [GMM product page](https://gmmhub.net/products/caddyfile-jetbrains) — overview, support and links for both editor families.
 - [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=gmm.gmm-caddy-vscode) and [Open VSX](https://open-vsx.org/extension/gmm/gmm-caddy-vscode) — the sibling extension for VS Code, VSCodium, Cursor, Windsurf, Gitpod and Eclipse Theia.
 
@@ -73,7 +73,7 @@ different needs.
 
 | Plugin | Price | Latest Marketplace release | Advertised features | Source |
 | --- | --- | --- | --- | --- |
-| **Caddyfile (GMM)** | Free, MIT | 0.1.4 (2026-12) | Language-server validation, completion, hover docs, navigation, formatting, TLS/security lint, certificate diagnostics, quick fixes, live templates, `caddy validate`/`adapt`/`fmt` | [GitHub](https://github.com/JuanTorchia/gmm-caddy-jetbrains), maintained |
+| **Caddy Caddyfile (GMM)** | Free, MIT | 0.1.4 (2026-12) | Language-server validation, completion, hover docs, navigation, formatting, TLS/security lint, certificate diagnostics, quick fixes, live templates, `caddy validate`/`adapt`/`fmt` | [GitHub](https://github.com/JuanTorchia/gmm-caddy-jetbrains), maintained |
 | [Caddyfile support](https://plugins.jetbrains.com/plugin/27362-caddyfile-support) (xepozz) | Free | 2026.2.0 (2026-07-06) | Syntax highlighting; scaffolding, pattern matching and inspections listed as "soon" | [GitHub](https://github.com/j-plugins/caddy-plugin), last commit 2026-08-12 |
 | [Caddyfile](https://plugins.jetbrains.com/plugin/24642-caddyfile) (allape) | Free | 0.7.0-beta.1 (2025-08-07) | Highlighting, reformatting, code blocks, commenter, password hashing; the README adds completion, documentation and find usages for matchers and snippets | [GitHub](https://github.com/allape/IDEA-Caddyfile-plugin), actively maintained (last commit 2026-12-09) |
 | [Caddyfile Pro](https://plugins.jetbrains.com/plugin/32813-caddyfile-pro) (for2na) | Paid, 30-day trial | 2026.1.1 (2026-07-09) | Completion, inline docs, placeholders, unknown/duplicate checks, `caddy fmt`-style formatting, folding, structure view, live templates | Not listed |

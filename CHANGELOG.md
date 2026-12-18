@@ -5,6 +5,12 @@ All notable changes to the plugin are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-17
+
+### Changed
+
+- Rename the plugin to Caddy Caddyfile (GMM) and open the description with what it does for the Caddy web server, so Marketplace searches for Caddy find it.
+
 ## [0.3.0] - 2026-12-17
 
 ### Added
