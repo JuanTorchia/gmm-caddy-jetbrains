@@ -1,11 +1,11 @@
 <idea-plugin url="https://github.com/JuanTorchia/gmm-caddy-jetbrains">
     <id>net.gmmhub.caddy</id>
-    <name>Caddyfile (GMM)</name>
+    <name>Caddy Caddyfile (GMM)</name>
     <vendor email="me@juanchi.dev" url="https://github.com/JuanTorchia/gmm-caddy-jetbrains">GMM Software Solutions</vendor>
     <category>Languages</category>
 
     <description><![CDATA[
-    Caddyfile support with a real language server, free. Catch what <code>caddy adapt</code> would reject while
+    Caddyfile editing for the Caddy web server, backed by a real language server and free. Catch what <code>caddy adapt</code> would reject while
     you type: global options in sites, directives in the wrong block, missing matchers and snippets, unknown
     subdirectives, broken imports, placeholders and braces. Hover documentation links to caddyserver.com.
     <br/><br/>
@@ -57,6 +57,11 @@
     ]]></description>
 
     <change-notes><![CDATA[
+    <b>0.3.1</b>
+    <ul>
+      <li>Renames the Marketplace listing to Caddy Caddyfile (GMM) so it shows up when searching for Caddy.</li>
+    </ul>
+    <br/>
     <b>0.3.0</b>
     <ul>
       <li>Reports sites with the same hosts and port and different <code>client_auth</code>, and hosts that do not inherit a wildcard site's <code>client_auth</code>.</li>
