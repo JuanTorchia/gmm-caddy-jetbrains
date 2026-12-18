@@ -5,6 +5,12 @@ All notable changes to the plugin are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-18
+
+### Fixed
+
+- Bundle the Caddyfile language server 0.4.2. A site address list that continues on the next line after a trailing comma, such as `example.com,` followed by `www.example.com {`, is read as one site, as Caddy does: it no longer reports an unknown directive or leaves the rest of the file unchecked. The first line of such a list is highlighted as a site address too.
+
 ## [0.3.1] - 2026-12-17
 
 ### Changed

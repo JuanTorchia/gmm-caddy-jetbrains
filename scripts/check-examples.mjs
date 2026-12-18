@@ -185,6 +185,24 @@ public.example.org {
   console.log('Checked client_auth conflict and wildcard inheritance diagnostics');
 }
 
+async function checkMultilineAddresses() {
+  const uri = pathToFileURL(path.join(examples, 'multiline-addresses.Caddyfile')).href;
+  const text = `localhost:8082,
+example.org,
+www.example.org {
+  respond ok
+}
+example.net {
+  reverse_proxi app:80
+}`;
+  notify('textDocument/didOpen', { textDocument: { uri, languageId: 'caddyfile', version: 1, text } });
+  const findings = await waitForDiagnostics(uri);
+  assert.deepEqual(findings.map((d) => d.code), ['unknown-directive']);
+  assert.equal(findings[0].range.start.line, 6);
+  notify('textDocument/didClose', { textDocument: { uri } });
+  console.log('Checked a site address list continued after a trailing comma');
+}
+
 function expected(text) {
   return [...text.matchAll(/# EXPECT:\s*([^\n]+)/g)]
     .flatMap((match) => match[1].trim().split(/\s+/))
@@ -217,6 +235,7 @@ try {
 
   await checkSnippetArguments();
   await checkClientAuth();
+  await checkMultilineAddresses();
   await request('shutdown', null);
   notify('exit');
   child.stdin.end();
