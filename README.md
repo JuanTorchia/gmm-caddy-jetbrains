@@ -11,7 +11,7 @@ caddyserver.com documentation one hover away.
 
 Open source on GitHub. If it helps you, [a star](https://github.com/JuanTorchia/gmm-caddy-jetbrains) helps others find it.
 
-The plugin bundles the same 0.4.0 language server as the [Caddyfile (GMM) VS Code extension](https://github.com/JuanTorchia/gmm-caddy-vscode). It covers every
+The plugin bundles the same 0.4.2 language server as the [Caddyfile (GMM) VS Code extension](https://github.com/JuanTorchia/gmm-caddy-vscode). It covers every
 feature advertised by the two established JetBrains Caddyfile plugins for free; see
 [how it compares](#how-it-compares).
 
@@ -171,7 +171,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md),
 
 ### Bundled language server
 
-src/main/language-server/server.js is built from gmm-caddy-vscode 0.4.0 at the commit pinned in gradle.properties.
+src/main/language-server/server.js is built from gmm-caddy-vscode 0.4.2 at the commit pinned in gradle.properties.
 Its SHA-256 is also pinned and checked by every build. The source repository is not needed by CI or plugin
 users. The TextMate grammar and language configuration come from the same source.
 
