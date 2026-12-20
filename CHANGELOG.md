@@ -5,6 +5,16 @@ All notable changes to the plugin are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-20
+
+### Fixed
+
+- Bundle the Caddyfile language server 0.4.3. It no longer crashes when a Caddyfile references a path it cannot read, such as `tls /etc/ssl/private/site.key` or `import /root/...` as a normal user: such paths are reported as missing and diagnostics keep working. Sites whose address is only an environment placeholder, such as `{$SERVER_NAME:localhost} {` in the FrankenPHP, symfony-docker and API Platform Caddyfiles, are now checked. `not file { try_files ... }` is accepted, as Caddy does.
+
+### Changed
+
+- The directives and global options of common plugins (FrankenPHP, Mercure, Vulcain, crowdsec, `rate_limit`, Coraza, caddy-security, cache-handler and others) are no longer reported as unknown.
+
 ## [0.3.2] - 2026-12-18
 
 ### Fixed
