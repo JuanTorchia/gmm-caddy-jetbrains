@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -203,6 +204,53 @@ example.net {
   console.log('Checked a site address list continued after a trailing comma');
 }
 
+async function checkEnvironmentSitesAndNestedNot() {
+  const uri = pathToFileURL(path.join(examples, 'frankenphp.Caddyfile')).href;
+  const text = `{
+  frankenphp
+}
+
+{$CADDY_EXTRA_CONFIG}
+
+{$SERVER_NAME:localhost} {
+  @spa {
+    not file {
+      try_files {path} {path}/
+    }
+  }
+  rewrite @spa /index.php
+  php_server
+  reverse_proxi app:80
+}`;
+  notify('textDocument/didOpen', { textDocument: { uri, languageId: 'caddyfile', version: 1, text } });
+  const findings = await waitForDiagnostics(uri);
+  assert.deepEqual(findings.map((d) => d.code), ['unknown-directive']);
+  assert.equal(findings[0].range.start.line, 14);
+  notify('textDocument/didClose', { textDocument: { uri } });
+  console.log('Checked a {$SERVER_NAME} site, not file { try_files } and FrankenPHP directives');
+}
+
+async function checkUnreadablePaths() {
+  // Permissions do not restrict root, and Windows ignores the mode bits chmod sets.
+  if (process.platform === 'win32' || process.getuid?.() === 0) return;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'caddy-locked-'));
+  const locked = path.join(dir, 'private');
+  fs.mkdirSync(locked);
+  fs.chmodSync(locked, 0o000);
+  try {
+    const uri = pathToFileURL(path.join(examples, 'unreadable.Caddyfile')).href;
+    const text = `import ${locked}/sites/app.caddy\n\nexample.com {\n  tls ${locked}/site.crt ${locked}/site.key\n}\n`;
+    notify('textDocument/didOpen', { textDocument: { uri, languageId: 'caddyfile', version: 1, text } });
+    const findings = await waitForDiagnostics(uri);
+    assert.deepEqual(findings.map((d) => d.code), ['missing-import', 'missing-certificate', 'missing-certificate']);
+    notify('textDocument/didClose', { textDocument: { uri } });
+  } finally {
+    fs.chmodSync(locked, 0o700);
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+  console.log('Checked that paths below an unreadable directory count as missing');
+}
+
 function expected(text) {
   return [...text.matchAll(/# EXPECT:\s*([^\n]+)/g)]
     .flatMap((match) => match[1].trim().split(/\s+/))
@@ -236,6 +284,8 @@ try {
   await checkSnippetArguments();
   await checkClientAuth();
   await checkMultilineAddresses();
+  await checkEnvironmentSitesAndNestedNot();
+  await checkUnreadablePaths();
   await request('shutdown', null);
   notify('exit');
   child.stdin.end();
