@@ -5,6 +5,12 @@ All notable changes to the plugin are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-21
+
+### Fixed
+
+- Keep highlighting the rest of a block after an unquoted regular expression with a quantifier, such as `@br path_regexp ^/a{2}$` or `header_regexp X-Id ^[a-f0-9]{8}$`. The `}` of `{2}` closed the site block, so the following lines lost their colors. A `}` now closes a block only as a token of its own, and `{n}`, `{n,}` and `{n,m}` are highlighted as quantifiers. The grammar comes from the Caddyfile language server 0.4.4, now the bundled version; the server itself is unchanged.
+
 ## [0.3.3] - 2026-12-20
 
 ### Fixed
