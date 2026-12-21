@@ -3,7 +3,11 @@
 All notable changes to the plugin are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [Next release]
+
+### Changed
+
+- Document the release cadence, candidate gates, dependency-health evidence and private security reporting path.
 
 ## [0.3.4] - 2026-12-21
 
@@ -110,7 +114,7 @@ All notable changes to the plugin are documented here. The format follows
 
 - First public release with validation, completion, hover documentation, navigation, formatting, TLS/security lint, certificate checks, live templates and optional Caddy commands.
 
-[Unreleased]: https://github.com/JuanTorchia/gmm-caddy-jetbrains/compare/v0.1.5...HEAD
+[Next release]: https://github.com/JuanTorchia/gmm-caddy-jetbrains/compare/v0.3.4...HEAD
 [0.1.5]: https://github.com/JuanTorchia/gmm-caddy-jetbrains/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/JuanTorchia/gmm-caddy-jetbrains/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/JuanTorchia/gmm-caddy-jetbrains/compare/v0.1.2...v0.1.3

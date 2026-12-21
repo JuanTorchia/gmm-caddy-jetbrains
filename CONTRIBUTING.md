@@ -22,8 +22,11 @@ node scripts/check-examples.mjs
 ```
 
 See the development section in [README.md](README.md). Add a regression test for
-behavior changes and update [CHANGELOG.md](CHANGELOG.md) under `Unreleased` when
+behavior changes and update [CHANGELOG.md](CHANGELOG.md) under `Next release` when
 users or contributors will notice the change.
 
 Keep each pull request focused, explain the user problem and follow the
 [Code of Conduct](CODE_OF_CONDUCT.md).
+
+Merging does not publish the plugin. Maintainers select and validate candidates according to
+[RELEASE_POLICY.md](RELEASE_POLICY.md).

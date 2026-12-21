@@ -3,6 +3,8 @@
 [![JetBrains Marketplace](https://img.shields.io/jetbrains/plugin/v/37054?label=JetBrains%20Marketplace&logo=jetbrains)](https://plugins.jetbrains.com/plugin/37054-caddyfile-gmm-)
 [![Downloads](https://img.shields.io/jetbrains/plugin/d/37054?label=Downloads)](https://plugins.jetbrains.com/plugin/37054-caddyfile-gmm-)
 [![Build](https://github.com/JuanTorchia/gmm-caddy-jetbrains/actions/workflows/build.yml/badge.svg)](https://github.com/JuanTorchia/gmm-caddy-jetbrains/actions/workflows/build.yml)
+[![CodeQL](https://github.com/JuanTorchia/gmm-caddy-jetbrains/actions/workflows/codeql.yml/badge.svg)](https://github.com/JuanTorchia/gmm-caddy-jetbrains/actions/workflows/codeql.yml)
+[![Bundled server drift](https://github.com/JuanTorchia/gmm-caddy-jetbrains/actions/workflows/server-pin-check.yml/badge.svg)](https://github.com/JuanTorchia/gmm-caddy-jetbrains/actions/workflows/server-pin-check.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/JuanTorchia/gmm-caddy-jetbrains?style=social)](https://github.com/JuanTorchia/gmm-caddy-jetbrains)
 
@@ -18,6 +20,18 @@ feature advertised by the two established JetBrains Caddyfile plugins for free; 
 Built and maintained by [Juan Torchia](https://github.com/JuanTorchia) as part of
 [GMM Software Solutions](https://gmmhub.net/). Product page:
 [gmmhub.net/products/caddyfile-jetbrains](https://gmmhub.net/products/caddyfile-jetbrains).
+
+## Release quality and cadence
+
+Changes accumulate on `main` under [Next release](CHANGELOG.md#next-release). A merge does not publish the plugin.
+Stable releases are limited to at most one per week, scheduled for Monday. Before publication, the exact candidate
+commit must have green build and tests, Plugin Verifier, resolved-dependency security, CodeQL and bundled-server
+drift evidence. Only a CVE remediation or a critical crash fix may bypass the Monday schedule.
+
+There is no JetBrains Marketplace EAP channel configured. If one is added, its availability and opt-in instructions
+will be announced publicly. See the [release policy](RELEASE_POLICY.md) for the full gate and supported commands,
+[dependency health](DEPENDENCY_HEALTH.md) for coverage limits, and
+[GitHub Releases](https://github.com/JuanTorchia/gmm-caddy-jetbrains/releases) for published history.
 
 ## Install and compatibility
 
@@ -166,7 +180,7 @@ Requirements: JDK 21. Gradle toolchains can provision it.
 The plugin ZIP is written under build/distributions.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md),
-[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md) and
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md), [DEPENDENCY_HEALTH.md](DEPENDENCY_HEALTH.md) and
 [SUPPORT.md](SUPPORT.md) before contributing or reporting sensitive problems.
 
 ### Bundled language server
@@ -180,9 +194,10 @@ commit, version and SHA-256 in gradle.properties, then run a clean build and Plu
 
 ### Publishing
 
-The Marketplace plugin is [37054](https://plugins.jetbrains.com/plugin/37054-caddyfile-gmm-). Publishing a vX.Y.Z
-GitHub release runs the release workflow, which signs the ZIP and uploads it with the secrets of the
-jetbrains-marketplace environment (PUBLISH_TOKEN, CERTIFICATE_CHAIN, PRIVATE_KEY and PRIVATE_KEY_PASSWORD).
+Follow [RELEASE_POLICY.md](RELEASE_POLICY.md). The Marketplace plugin is
+[37054](https://plugins.jetbrains.com/plugin/37054-caddyfile-gmm-). Publishing a `vX.Y.Z` GitHub Release triggers
+the release workflow, which builds and verifies the tagged commit, publishes it to JetBrains Marketplace and
+attaches the resulting ZIP to the GitHub Release.
 
 ## License
 
