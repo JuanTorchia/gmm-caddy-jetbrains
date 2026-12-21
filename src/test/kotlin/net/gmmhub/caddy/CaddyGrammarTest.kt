@@ -43,6 +43,29 @@ class CaddyGrammarTest : BasePlatformTestCase() {
         assertEquals("$SITE punctuation.section.block.end.caddyfile", tokens.scopeOf("}"))
     }
 
+    fun `test a regex quantifier does not close the site block`() {
+        for ((line, quantifier) in listOf(
+            "@br path_regexp ^/a{2}\$" to "{2}",
+            "@id header_regexp X-Id ^[a-f0-9]{8}\$" to "{8}",
+            "@br path_regexp ^/a{2,3}\$" to "{2,3}",
+            "@br path_regexp ^/a{2,}\$" to "{2,}",
+            "path_regexp ^/a{2}\$" to "{2}",
+        )) {
+            val tokens = tokenize("example.com {\n\t$line\n\trespond hi\n}\n")
+            assertEquals(line, "$SITE keyword.operator.quantifier.regexp.caddyfile", tokens.scopeOf(quantifier))
+            assertEquals(line, "$SITE keyword.other.directive.caddyfile", tokens.scopeOf("respond"))
+            assertEquals(line, 1, tokens.count { it.scope.endsWith("punctuation.section.block.end.caddyfile") })
+            assertEquals(line, "$SITE punctuation.section.block.end.caddyfile", tokens.last { it.text == "}" }.scope)
+        }
+    }
+
+    fun `test a glued closing brace stays in its token and a standalone one closes the block`() {
+        val tokens = tokenize("example.com {\n\thandle {\n\t\t@x path_regexp ^[}]\$\n\t\trespond hi }\n\trespond bye\n}\n")
+        assertEquals(2, tokens.count { it.scope.endsWith("punctuation.section.block.end.caddyfile") })
+        assertEquals("$SITE keyword.other.directive.caddyfile", tokens.last { it.text == "respond" }.scope)
+        assertEquals("$SITE punctuation.section.block.end.caddyfile", tokens.last { it.text == "}" }.scope)
+    }
+
     fun `test the directive that opens a nested block is highlighted`() {
         val tokens = tokenize("example.com {\n\thandle @api {\n\t\trespond hi\n\t}\n}\n")
         assertEquals("$SITE keyword.other.directive.caddyfile", tokens.scopeOf("handle"))
