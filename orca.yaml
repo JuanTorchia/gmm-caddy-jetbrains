@@ -1,0 +1,23 @@
+scripts:
+  setup: chmod +x gradlew && ./gradlew --version --no-daemon
+  archive: rm -rf out build .gradle .intellijPlatform .kotlin allure-results
+
+commands:
+  - name: Test
+    description: Run unit and platform tests
+    command: ./gradlew test --no-daemon
+  - name: Build Plugin
+    description: Build the distributable JetBrains plugin archive
+    command: ./gradlew buildPlugin --no-daemon
+  - name: Verify Plugin
+    description: Run IntelliJ Plugin Verifier against configured IDE targets
+    command: ./gradlew verifyPlugin --no-daemon
+  - name: Verify Language Server
+    description: Verify the bundled Caddyfile language server SHA-256 checksum
+    command: ./gradlew verifyLanguageServer --no-daemon
+  - name: Run IDE
+    description: Launch IntelliJ IDEA sandbox with the demo project
+    command: ./gradlew runIde --no-daemon
+  - name: Run PyCharm
+    description: Launch PyCharm sandbox with the demo project
+    command: ./gradlew runPyCharm --no-daemon
