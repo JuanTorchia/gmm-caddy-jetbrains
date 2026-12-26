@@ -9,6 +9,7 @@ All notable changes to the plugin are documented here. The format follows
 
 - Document the release cadence, candidate gates, dependency-health evidence and private security reporting path.
 - Say in the first line of the Marketplace description that sites addressed by environment variables, such as `{$DOMAIN}`, are supported.
+- New plugin icon, part of the shared GMM icon set.
 
 ## [0.3.4] - 2026-12-21
 
