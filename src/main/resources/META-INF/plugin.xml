@@ -5,7 +5,8 @@
     <category>Languages</category>
 
     <description><![CDATA[
-    Caddyfile editing for the Caddy web server, backed by a real language server and free. Catch what <code>caddy adapt</code> would reject while
+    Free Caddyfile editing for the Caddy web server, backed by a real language server, including sites addressed by
+    environment variables such as <code>{$DOMAIN}</code>. Catch what <code>caddy adapt</code> would reject while
     you type: global options in sites, directives in the wrong block, missing matchers and snippets, unknown
     subdirectives, broken imports, placeholders and braces. Hover documentation links to caddyserver.com.
     <br/><br/>
