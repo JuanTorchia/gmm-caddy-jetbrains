@@ -5,11 +5,17 @@ All notable changes to the plugin are documented here. The format follows
 
 ## [Next release]
 
+## [0.4.0] - 2026-12-28
+
+### Added
+
+- Suggest the correct name for a misspelled directive. `reverse_proxi` now reports `Did you mean "reverse_proxy"?`, with a quick fix that replaces only the directive name. There is no suggestion when the name is very short, when two directives are equally close, or when the match is not allowed in that block, so custom plugin directives are rarely mistaken for typos.
+
 ### Changed
 
-- Document the release cadence, candidate gates, dependency-health evidence and private security reporting path.
-- Say in the first line of the Marketplace description that sites addressed by environment variables, such as `{$DOMAIN}`, are supported.
-- New plugin icon, part of the shared GMM icon set.
+- Bundle the Caddyfile language server 0.5.0.
+- New plugin icon, matching the other GMM plugins.
+- The first line of the Marketplace description now says that sites addressed by environment variables, such as `{$DOMAIN}`, are supported.
 
 ## [0.3.4] - 2026-12-21
 
