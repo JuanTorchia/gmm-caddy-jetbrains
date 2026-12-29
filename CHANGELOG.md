@@ -5,6 +5,16 @@ All notable changes to the plugin are documented here. The format follows
 
 ## [Next release]
 
+### Added
+
+- Report configurations that Caddy 2.11.9 rejects and that had no diagnostics: upstreams with a path, mixed schemes or an invalid port; more than one matcher in `handle`, `route` or `handle_path`; blocks written on one line, such as `handle /x { respond ok }`; `http://` sites on the HTTPS port and the reverse; and missing or invalid arguments, such as `health_interval 10` without a unit or `email` without an address.
+- Report `reverse_proxy localhost:8080/api`. Caddy accepts it, but answers 502 to every request. The message says where the path goes.
+- Warn about encodings, load balancing policies, log outputs and log formats that are not part of Caddy, such as `lb_policy roundrobin`. Names added by plugins can be listed in the ignored module names setting.
+
+### Changed
+
+- Bundle the Caddyfile language server 0.5.0 plus its unreleased changes above.
+
 ## [0.4.0] - 2026-12-28
 
 ### Added

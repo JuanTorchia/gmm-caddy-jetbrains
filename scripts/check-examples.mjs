@@ -230,6 +230,48 @@ async function checkEnvironmentSitesAndNestedNot() {
   console.log('Checked a {$SERVER_NAME} site, not file { try_files } and FrankenPHP directives');
 }
 
+async function checkRejectedConfigs() {
+  const uri = pathToFileURL(path.join(examples, 'rejected.Caddyfile')).href;
+  const text = `{
+  email
+}
+
+:8080 {
+  handle /a/* /b/* {
+    reverse_proxy localhost:9000/api
+  }
+  handle /c { respond ok }
+  reverse_proxy http://a https://b {
+    lb_policy roundrobin
+    health_interval 10
+  }
+}
+
+:8081 {
+  @paths path /a/* /b/*
+  handle @paths {
+    reverse_proxy unix//run/app.sock
+  }
+  reverse_proxy http://a http://b {
+    lb_policy round_robin
+    health_interval 10s
+  }
+}`;
+  notify('textDocument/didOpen', { textDocument: { uri, languageId: 'caddyfile', version: 1, text } });
+  const findings = (await waitForDiagnostics(uri)).map((d) => `${d.range.start.line + 1} ${d.code}`);
+  assert.deepEqual(findings.sort(), [
+    '10 invalid-upstream',
+    '11 unknown-module',
+    '12 invalid-argument',
+    '2 missing-argument',
+    '6 invalid-argument',
+    '7 invalid-upstream',
+    '9 syntax',
+  ]);
+  notify('textDocument/didClose', { textDocument: { uri } });
+  console.log('Checked configurations that Caddy rejects or answers with 502');
+}
+
 async function checkUnreadablePaths() {
   // Permissions do not restrict root, and Windows ignores the mode bits chmod sets.
   if (process.platform === 'win32' || process.getuid?.() === 0) return;
@@ -285,6 +327,7 @@ try {
   await checkClientAuth();
   await checkMultilineAddresses();
   await checkEnvironmentSitesAndNestedNot();
+  await checkRejectedConfigs();
   await checkUnreadablePaths();
   await request('shutdown', null);
   notify('exit');
