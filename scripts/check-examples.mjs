@@ -272,6 +272,23 @@ async function checkRejectedConfigs() {
   console.log('Checked configurations that Caddy rejects or answers with 502');
 }
 
+async function checkGlobalOptionsPosition() {
+  const snippet = '(compressed) {\n  encode gzip\n}\n';
+  const globals = '{\n  email admin@example.com\n}\n';
+  const site = 'example.com {\n  import compressed\n}\n';
+  for (const [name, text, wanted] of [
+    ['after-snippet', snippet + globals + site, []],
+    ['after-site', snippet + site + globals, ['7 global-options-not-first']],
+  ]) {
+    const uri = pathToFileURL(path.join(examples, `${name}.Caddyfile`)).href;
+    notify('textDocument/didOpen', { textDocument: { uri, languageId: 'caddyfile', version: 1, text } });
+    const findings = (await waitForDiagnostics(uri)).map((d) => `${d.range.start.line + 1} ${d.code}`);
+    assert.deepEqual(findings, wanted);
+    notify('textDocument/didClose', { textDocument: { uri } });
+  }
+  console.log('Checked the global options block after a snippet and after a site');
+}
+
 async function checkUnreadablePaths() {
   // Permissions do not restrict root, and Windows ignores the mode bits chmod sets.
   if (process.platform === 'win32' || process.getuid?.() === 0) return;
@@ -328,6 +345,7 @@ try {
   await checkMultilineAddresses();
   await checkEnvironmentSitesAndNestedNot();
   await checkRejectedConfigs();
+  await checkGlobalOptionsPosition();
   await checkUnreadablePaths();
   await request('shutdown', null);
   notify('exit');
