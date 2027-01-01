@@ -11,6 +11,10 @@ All notable changes to the plugin are documented here. The format follows
 - Report `reverse_proxy localhost:8080/api`. Caddy accepts it, but answers 502 to every request. The message says where the path goes.
 - Warn about encodings, load balancing policies, log outputs and log formats that are not part of Caddy, such as `lb_policy roundrobin`. Names added by plugins can be listed in the ignored module names setting.
 
+### Fixed
+
+- Accept the global options block after one or more snippets, as Caddy 2.11.9 does. After a site, a named route or another global options block it is still an error.
+
 ### Changed
 
 - Bundle the Caddyfile language server 0.5.0 plus its unreleased changes above.
